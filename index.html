@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffb6d9">
+<title>PinkMotion AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(140deg,#fff0f7,#f6e5ff);font-family:Arial,sans-serif;color:#783052}
+header{padding:20px;background:#fff9fc;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:900;color:#ec4a9a}
+main{max-width:750px;margin:auto;padding:20px 15px}
+h1{font-size:30px}
+.sub{color:#a16a86}
+.card{background:#fff;padding:20px;border-radius:22px;margin:18px 0;border:1px solid #f6c5dd;box-shadow:0 5px 20px #eaa5c520}
+label{display:block;font-weight:bold;margin:15px 0 8px}
+textarea,select,input{width:100%;padding:13px;border:1px solid #edb5d1;border-radius:12px;background:#fff9fc;color:#74334f;font-size:15px}
+textarea{height:115px;resize:vertical}
+button{padding:14px;border:0;border-radius:12px;font-weight:bold;cursor:pointer}
+.pink{background:linear-gradient(100deg,#ff70b0,#dc4caa);color:white;width:100%;margin-top:15px}
+.preview{margin-top:15px;min-height:160px;border:2px dashed #efa9ce;border-radius:15px;display:flex;justify-content:center;align-items:center;padding:12px;text-align:center;color:#ad7592;overflow:hidden}
+.preview img,.preview video{max-width:100%;max-height:350px;border-radius:12px}
+.project{padding:12px;background:#fff1f8;border-radius:12px;margin-top:10px;overflow-wrap:anywhere}
+small{color:#a16a86}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🎀 PinkMotion AI</div>
+<span>✨ Studio</span>
+</header>
+<main>
+<h1>Let's create magic!</h1>
+<p class="sub">Your imagination. Your movie studio. 💗</p>
+
+<section class="card">
+<h3>🎬 Create your video</h3>
+
+<label>Describe your video</label>
+<textarea id="prompt" placeholder="Describe your dream video here..."></textarea>
+
+<label>Video format</label>
+<select id="ratio">
+<option>9:16 Portrait</option>
+<option>16:9 Landscape</option>
+<option>1:1 Square</option>
+</select>
+
+<label>Duration</label>
+<select id="duration">
+<option>5 seconds</option>
+<option>10 seconds</option>
+<option>15 seconds</option>
+</select>
+
+<label>Upload an image</label>
+<input type="file" id="image" accept="image/*">
+
+<div class="preview" id="imagePreview">
+Your image will appear here 💗
+</div>
+
+<button class="pink" onclick="saveProject()">Save my project ✨</button>
+<p><small>Real AI generation will be connected in our next development stage.</small></p>
+</section>
+
+<section class="card">
+<h3>🎥 Video preview</h3>
+<input type="file" id="videoFile" accept="video/*">
+<div class="preview" id="videoPreview">Your video will appear here.</div>
+</section>
+
+<section class="card">
+<h3>💖 My projects</h3>
+<div id="projects">No projects saved yet.</div>
+</section>
+</main>
+
+<script>
+const image=document.getElementById("image");
+image.onchange=()=>{
+const f=image.files[0];
+if(!f)return;
+const url=URL.createObjectURL(f);
+document.getElementById("imagePreview").innerHTML="";
+const img=document.createElement("img");
+img.src=url;
+document.getElementById("imagePreview").appendChild(img);
+};
+
+document.getElementById("videoFile").onchange=function(){
+const f=this.files[0];
+if(!f)return;
+const v=document.createElement("video");
+v.src=URL.createObjectURL(f);
+v.controls=true;
+v.playsInline=true;
+document.getElementById("videoPreview").replaceChildren(v);
+};
+
+function saveProject(){
+const prompt=document.getElementById("prompt").value.trim();
+if(!prompt){alert("Write your video idea first!");return;}
+const p={
+prompt,
+ratio:document.getElementById("ratio").value,
+duration:document.getElementById("duration").value
+};
+const all=JSON.parse(localStorage.getItem("pink-projects")||"[]");
+all.unshift(p);
+localStorage.setItem("pink-projects",JSON.stringify(all));
+showProjects();
+alert("Project saved! 💗");
+}
+
+function showProjects(){
+const all=JSON.parse(localStorage.getItem("pink-projects")||"[]");
+const box=document.getElementById("projects");
+box.innerHTML="";
+if(!all.length){box.textContent="No projects saved yet.";return;}
+all.forEach(p=>{
+const div=document.createElement("div");
+div.className="project";
+const title=document.createElement("b");
+title.textContent=p.prompt;
+const info=document.createElement("p");
+info.textContent=p.ratio+" · "+p.duration;
+div.append(title,info);
+box.appendChild(div);
+});
+}
+showProjects();
+</script>
+</body>
+</html>

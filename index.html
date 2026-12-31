@@ -1,137 +1,315 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffb6d9">
-<title>PinkMotion AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PinkMotion AI | Create Magic</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(140deg,#fff0f7,#f6e5ff);font-family:Arial,sans-serif;color:#783052}
-header{padding:20px;background:#fff9fc;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:22px;font-weight:900;color:#ec4a9a}
-main{max-width:750px;margin:auto;padding:20px 15px}
-h1{font-size:30px}
-.sub{color:#a16a86}
-.card{background:#fff;padding:20px;border-radius:22px;margin:18px 0;border:1px solid #f6c5dd;box-shadow:0 5px 20px #eaa5c520}
-label{display:block;font-weight:bold;margin:15px 0 8px}
-textarea,select,input{width:100%;padding:13px;border:1px solid #edb5d1;border-radius:12px;background:#fff9fc;color:#74334f;font-size:15px}
-textarea{height:115px;resize:vertical}
-button{padding:14px;border:0;border-radius:12px;font-weight:bold;cursor:pointer}
-.pink{background:linear-gradient(100deg,#ff70b0,#dc4caa);color:white;width:100%;margin-top:15px}
-.preview{margin-top:15px;min-height:160px;border:2px dashed #efa9ce;border-radius:15px;display:flex;justify-content:center;align-items:center;padding:12px;text-align:center;color:#ad7592;overflow:hidden}
-.preview img,.preview video{max-width:100%;max-height:350px;border-radius:12px}
-.project{padding:12px;background:#fff1f8;border-radius:12px;margin-top:10px;overflow-wrap:anywhere}
-small{color:#a16a86}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Trebuchet MS', sans-serif;
+  background: #fff5fa;
+  color: #63364f;
+}
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-bottom: 1px solid #ffe0ed;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  color: #ed4c9b;
+}
+
+.logo span {
+  color: #a94bba;
+}
+
+nav a {
+  text-decoration: none;
+  color: #8d5274;
+  margin-left: 18px;
+  font-size: 14px;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px 35px;
+  background: linear-gradient(135deg,#ffe1ef,#fff4fb,#f5ddff);
+}
+
+.hero h1 {
+  font-size: clamp(34px,7vw,58px);
+  color: #d83d91;
+  margin-bottom: 14px;
+}
+
+.hero p {
+  color: #895c79;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.tag {
+  display: inline-block;
+  background: white;
+  color: #d83d91;
+  padding: 8px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 15px #eaa7ca55;
+}
+
+.container {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+.generator {
+  background: white;
+  border: 1px solid #f8d5e8;
+  border-radius: 25px;
+  padding: 28px;
+  box-shadow: 0 12px 35px #e8a6c522;
+}
+
+.generator h2 {
+  color: #d83d91;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #a17b94;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin: 19px 0 9px;
+}
+
+textarea, select {
+  width: 100%;
+  border: 1px solid #f1c6dc;
+  background: #fff9fc;
+  padding: 15px;
+  border-radius: 13px;
+  font: inherit;
+  color: #70415d;
+  outline: none;
+}
+
+textarea {
+  min-height: 125px;
+  resize: vertical;
+}
+
+textarea:focus, select:focus {
+  border-color: #e65ba3;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 16px;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.generate {
+  width: 100%;
+  margin-top: 25px;
+  padding: 17px;
+  border-radius: 30px;
+  background: linear-gradient(90deg,#ec5aa6,#bd69d9);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 7px 18px #df7ab655;
+}
+
+.generate:active {
+  transform: scale(.98);
+}
+
+.notice {
+  display: none;
+  margin-top: 18px;
+  padding: 15px;
+  border-radius: 14px;
+  background: #fff0f6;
+  color: #a13e73;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.preview {
+  margin-top: 25px;
+  padding: 22px;
+  border: 1px dashed #e9b4d1;
+  border-radius: 20px;
+  text-align: center;
+  background: #fff9fc;
+}
+
+.preview h3 {
+  color: #d83d91;
+  margin-bottom: 10px;
+}
+
+.preview p {
+  color: #a17b94;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #a17b94;
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 18px;
+  }
+  nav a {
+    margin-left: 8px;
+    font-size: 12px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .generator {
+    padding: 21px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">🎀 PinkMotion AI</div>
-<span>✨ Studio</span>
+  <div class="logo">PinkMotion<span> AI ✨</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#create">Create</a>
+  </nav>
 </header>
-<main>
-<h1>Let's create magic!</h1>
-<p class="sub">Your imagination. Your movie studio. 💗</p>
 
-<section class="card">
-<h3>🎬 Create your video</h3>
-
-<label>Describe your video</label>
-<textarea id="prompt" placeholder="Describe your dream video here..."></textarea>
-
-<label>Video format</label>
-<select id="ratio">
-<option>9:16 Portrait</option>
-<option>16:9 Landscape</option>
-<option>1:1 Square</option>
-</select>
-
-<label>Duration</label>
-<select id="duration">
-<option>5 seconds</option>
-<option>10 seconds</option>
-<option>15 seconds</option>
-</select>
-
-<label>Upload an image</label>
-<input type="file" id="image" accept="image/*">
-
-<div class="preview" id="imagePreview">
-Your image will appear here 💗
-</div>
-
-<button class="pink" onclick="saveProject()">Save my project ✨</button>
-<p><small>Real AI generation will be connected in our next development stage.</small></p>
+<section class="hero" id="home">
+  <div class="tag">✦ YOUR CREATIVE WORLD ✦</div>
+  <h1>Dream it. Create it.</h1>
+  <p>Turn your imagination into beautiful videos.<br>
+  Your creativity deserves a little magic.</p>
 </section>
 
-<section class="card">
-<h3>🎥 Video preview</h3>
-<input type="file" id="videoFile" accept="video/*">
-<div class="preview" id="videoPreview">Your video will appear here.</div>
-</section>
+<main class="container" id="create">
 
-<section class="card">
-<h3>💖 My projects</h3>
-<div id="projects">No projects saved yet.</div>
-</section>
+  <section class="generator">
+    <h2>✨ Create your video</h2>
+    <p class="subtitle">Describe your imagination and customise your creation.</p>
+
+    <label for="prompt">Describe your dream video</label>
+    <textarea id="prompt" placeholder="A magical pink castle floating in the clouds, surrounded by sparkling stars..."></textarea>
+
+    <div class="grid">
+      <div>
+        <label for="style">Choose a style</label>
+        <select id="style">
+          <option>3D Animation</option>
+          <option>Cartoon</option>
+          <option>Anime</option>
+          <option>Cinematic</option>
+          <option>Cute</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="duration">Video duration</label>
+        <select id="duration">
+          <option value="5">5 seconds</option>
+          <option value="10">10 seconds</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="ratio">Aspect ratio</label>
+        <select id="ratio">
+          <option>9:16 - Portrait</option>
+          <option>16:9 - Landscape</option>
+          <option>1:1 - Square</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="quality">Video quality</label>
+        <select id="quality">
+          <option>Standard</option>
+          <option>High</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="generate" onclick="generateVideo()">
+      ✨ Generate Video
+    </button>
+
+    <div class="notice" id="notice" role="status"></div>
+
+    <div class="preview">
+      <h3>🎀 Your video preview</h3>
+      <p>Your generated video will appear here once an AI video engine is connected.</p>
+    </div>
+  </section>
+
 </main>
 
+<footer>
+  Made with ♡ by PinkMotion AI<br><br>
+  Dream in pink. Create without limits.
+</footer>
+
 <script>
-const image=document.getElementById("image");
-image.onchange=()=>{
-const f=image.files[0];
-if(!f)return;
-const url=URL.createObjectURL(f);
-document.getElementById("imagePreview").innerHTML="";
-const img=document.createElement("img");
-img.src=url;
-document.getElementById("imagePreview").appendChild(img);
-};
+function generateVideo() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const notice = document.getElementById("notice");
 
-document.getElementById("videoFile").onchange=function(){
-const f=this.files[0];
-if(!f)return;
-const v=document.createElement("video");
-v.src=URL.createObjectURL(f);
-v.controls=true;
-v.playsInline=true;
-document.getElementById("videoPreview").replaceChildren(v);
-};
+  if (!prompt) {
+    notice.style.display = "block";
+    notice.textContent = "Please describe your dream video first! ✨";
+    return;
+  }
 
-function saveProject(){
-const prompt=document.getElementById("prompt").value.trim();
-if(!prompt){alert("Write your video idea first!");return;}
-const p={
-prompt,
-ratio:document.getElementById("ratio").value,
-duration:document.getElementById("duration").value
-};
-const all=JSON.parse(localStorage.getItem("pink-projects")||"[]");
-all.unshift(p);
-localStorage.setItem("pink-projects",JSON.stringify(all));
-showProjects();
-alert("Project saved! 💗");
+  notice.style.display = "block";
+  notice.textContent =
+    "Your video settings are ready! 🎀 The AI video engine has not been connected yet. Once connected, this button can send your prompt for real video generation.";
 }
-
-function showProjects(){
-const all=JSON.parse(localStorage.getItem("pink-projects")||"[]");
-const box=document.getElementById("projects");
-box.innerHTML="";
-if(!all.length){box.textContent="No projects saved yet.";return;}
-all.forEach(p=>{
-const div=document.createElement("div");
-div.className="project";
-const title=document.createElement("b");
-title.textContent=p.prompt;
-const info=document.createElement("p");
-info.textContent=p.ratio+" · "+p.duration;
-div.append(title,info);
-box.appendChild(div);
-});
-}
-showProjects();
 </script>
+
 </body>
 </html>
